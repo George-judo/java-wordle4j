@@ -52,7 +52,7 @@ public class WordleGame {
         log.println("");
         history.add(normalizedWord);
         steps--;
-        String result =  dictionary.compare(answer, normalizedWord);
+        String result = dictionary.compare(answer, normalizedWord);
         log.println("Ход: " + steps + "результат " + result);
         return result;
     }

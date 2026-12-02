@@ -1,8 +1,6 @@
 package ru.yandex.practicum;
 
 import java.io.FileNotFoundException;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Scanner;
 
@@ -19,7 +17,7 @@ public class Wordle {
 
     public static void main(String[] args) throws FileNotFoundException {
 
-        try(PrintWriter log = new PrintWriter("wordle.log")) {
+        try (PrintWriter log = new PrintWriter("wordle.log")) {
             runGame(log);
         }
     }
