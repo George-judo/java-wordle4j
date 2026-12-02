@@ -1,5 +1,9 @@
 package ru.yandex.practicum;
 
+import exceptions.GameOverException;
+import exceptions.HintOverException;
+import exceptions.WordNotFoundInDictionaryException;
+
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,6 +29,7 @@ public class WordleGame {
     private final List<String> hints;     // какие подсказки уже выданы игроку
     private final Random random = new Random();
     private final PrintWriter log;
+    private int amountHintsLeft;
 
 
     public WordleGame(WordleDictionary dictionary, String answer, PrintWriter log) {
@@ -34,6 +39,7 @@ public class WordleGame {
         this.steps = 6;
         this.answer = answer;
         this.log = log;
+        this.amountHintsLeft = 3;
     }
 
     public String makeMove(String guessWord) throws WordNotFoundInDictionaryException {
@@ -61,7 +67,10 @@ public class WordleGame {
         return answer.equals(WordleDictionary.normalizeWord(guessWord));
     }
 
-    public String getHint() { // этот и c fitsHistory помогла ии
+    public String getHint() throws HintOverException{ // этот и c fitsHistory помогла ии
+        if (amountHintsLeft <= 0) {
+            throw new HintOverException("больше нет подсказок");
+        }
         List<String> candidates = new ArrayList<>();
         for (String word : dictionary.getWords()) {
             if (hints.contains(word)) continue;
@@ -70,6 +79,8 @@ public class WordleGame {
         if (candidates.isEmpty()) return answer;
         String hint = candidates.get(random.nextInt(candidates.size()));
         hints.add(hint);
+        amountHintsLeft--;
+        log.println("выдана подсказка = " + hint + "осталось подсказок = " + amountHintsLeft);
         return hint;
     }
 

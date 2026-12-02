@@ -1,5 +1,7 @@
 package ru.yandex.practicum;
 
+import exceptions.HintOverException;
+import exceptions.WordNotFoundInDictionaryException;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.util.Scanner;
@@ -28,17 +30,23 @@ public class Wordle {
         WordleDictionary dictionary = wordleDictionaryLoader.loadFile("words_ru.txt");
 
         WordleGame game = new WordleGame(dictionary, dictionary.getRandomWord(), log);
-        System.out.println("у вас есть 6 попыток");
+        System.out.println("у вас есть 6 попыток чтобы отгадать слово . при нажатии на enter вы получите подсказку. " +
+                "Всего у вас есть 3 подсказок ");
         log.println("Начало игры");
         Scanner scanner = new Scanner(System.in);
         while (game.getSteps() > 0) {
             System.out.print("> ");
             String input = scanner.nextLine();
 
-            // пустая строка → подсказка
             if (input.trim().isEmpty()) {
-                System.out.println("Подсказка: " + game.getHint());
+                try {
+                    System.out.println("Подсказка: " + game.getHint());
+                } catch (HintOverException eh) {
+                    System.out.println(eh.getMessage());
+                    log.println(eh.getMessage() + " на ходе = " + game.getSteps());
+                }
                 continue;
+
             }
 
             try {

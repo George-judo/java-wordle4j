@@ -13,7 +13,7 @@ import java.util.List;
     на выходе должен быть класс WordleDictionary
  */
 public class WordleDictionaryLoader {
-    public static WordleDictionary loadFile(String path) {
+    public WordleDictionary loadFile(String path) {
         List<String> list = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(path, StandardCharsets.UTF_8))) {
             String line = br.readLine();
