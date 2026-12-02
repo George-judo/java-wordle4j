@@ -67,7 +67,7 @@ public class WordleGame {
         return answer.equals(WordleDictionary.normalizeWord(guessWord));
     }
 
-    public String getHint() throws HintOverException{ // этот и c fitsHistory помогла ии
+    public String getHint() throws HintOverException { // этот и c fitsHistory помогла ии
         if (amountHintsLeft <= 0) {
             throw new HintOverException("больше нет подсказок");
         }
