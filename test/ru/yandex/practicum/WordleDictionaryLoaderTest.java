@@ -3,12 +3,14 @@ package ru.yandex.practicum;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 @DisplayName("проверка загрузки и сортировки слов из текстовго файла")
 public class WordleDictionaryLoaderTest {
 
@@ -29,7 +31,7 @@ public class WordleDictionaryLoaderTest {
         assertEquals(2, dict.getWords().size());
         assertTrue(dict.contains("герой"));
         assertTrue(dict.contains("ежики"));
-        assertTrue(!dict.contains("abcde"));
+        assertFalse(dict.contains("abcde"));
 
     }
 }

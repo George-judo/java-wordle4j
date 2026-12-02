@@ -2,8 +2,10 @@ package ru.yandex.practicum;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
 import java.util.List;
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName("Сравнение слов")
 public class WordleDictionaryTest {
@@ -24,5 +26,6 @@ public class WordleDictionaryTest {
 
         assertEquals("^^---", dict.compare("герой", "огонь"));
 
-        assertEquals("+--+-", dict.compare("герой", "гоголь"));    }
+        assertEquals("+--+-", dict.compare("герой", "гоголь"));
+    }
 }

@@ -1,8 +1,10 @@
 package ru.yandex.practicum;
 
-import exceptions.*;
+import exceptions.HintOverException;
+import exceptions.WordNotFoundInDictionaryException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import java.io.PrintWriter;
 import java.util.List;
 

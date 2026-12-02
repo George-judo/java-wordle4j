@@ -2,6 +2,7 @@ package ru.yandex.practicum;
 
 import exceptions.HintOverException;
 import exceptions.WordNotFoundInDictionaryException;
+
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.util.Scanner;
